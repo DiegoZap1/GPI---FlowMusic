@@ -1,0 +1,60 @@
+{% extends "flowmusic/base.html" %}
+
+{% block content %}
+  <h2>Biblioteca</h2>
+  <p class="muted">Tus tracks locales, sin anuncios, sin drama, sin “compra premium para escuchar el coro”.</p>
+
+  {% for c in canciones %}
+    <div class="card">
+      <div class="grid">
+        <div>
+          <div><strong>{{ c.título }}</strong></div>
+          <div class="muted">{{ c.artista }} — {{ c.álbum }}</div>
+          <div style="margin-top:6px;">
+            <span class="pill">⏱ {{ c.duración }} min</span>
+            {% if c.fecha_lanzamiento %}
+              <span class="pill">📅 {{ c.fecha_lanzamiento }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div>
+          <a class="btn" href="{% url 'cancion_detalle' c.pk %}">▶ Reproducir</a>
+        </div>
+      </div>
+
+      {% if c.audio_file %}
+        <audio controls preload="none">
+          <source src="{{ c.audio_file.url }}">
+          Tu navegador no soporta audio HTML5.
+        </audio>
+      {% else %}
+        <p class="muted">⚠ Esta canción no tiene archivo de audio asociado.</p>
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="card">
+      <p>No hay canciones todavía. Ve al admin y sube unas para que esto deje de verse triste 😭🎶</p>
+    </div>
+  {% endfor %}
+
+  {% if is_paginated %}
+    <div class="card">
+      <div class="grid">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}">⬅ Anterior</a>
+        {% else %}
+          <span class="muted">⬅ Anterior</span>
+        {% endif %}
+
+        <span class="muted">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}">Siguiente ➡</a>
+        {% else %}
+          <span class="muted">Siguiente ➡</span>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

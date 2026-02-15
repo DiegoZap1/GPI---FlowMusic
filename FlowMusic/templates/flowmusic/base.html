@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>FlowMusic</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, Arial; margin: 0; background:#0b0b10; color:#eee; }
+    header { padding: 18px 22px; background:#141420; position: sticky; top:0; border-bottom:1px solid #2a2a3a; }
+    a { color:#8ab4ff; text-decoration:none; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 18px 22px; }
+    .card { background:#141420; border:1px solid #2a2a3a; border-radius:12px; padding:14px; margin-bottom:12px; }
+    .muted { color:#b7b7c7; font-size: 0.95rem; }
+    .grid { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .btn { background:#2b6fff; color:white; padding:8px 12px; border-radius:10px; display:inline-block; }
+    .btn:hover { filter: brightness(1.1); }
+    audio { width: 100%; margin-top: 10px; }
+    .pill { display:inline-block; padding:4px 10px; border:1px solid #2a2a3a; border-radius:999px; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap grid">
+      <div>
+        <strong>🎧 FlowMusic</strong>
+        <span class="muted">— reproductor local</span>
+      </div>
+      <div>
+        <a class="btn" href="{% url 'canciones_lista' %}">📚 Biblioteca</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

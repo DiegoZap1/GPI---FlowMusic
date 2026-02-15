@@ -1,0 +1,28 @@
+{% extends "flowmusic/base.html" %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top:0;">{{ cancion.título }}</h2>
+    <p class="muted">{{ cancion.artista }} — {{ cancion.álbum }}</p>
+
+    <div style="margin:10px 0;">
+      <span class="pill">⏱ {{ cancion.duración }} min</span>
+      {% if cancion.fecha_lanzamiento %}
+        <span class="pill">📅 {{ cancion.fecha_lanzamiento }}</span>
+      {% endif %}
+    </div>
+
+    {% if cancion.audio_file %}
+      <audio controls autoplay>
+        <source src="{{ cancion.audio_file.url }}">
+        Tu navegador no soporta audio HTML5.
+      </audio>
+    {% else %}
+      <p class="muted">⚠ No hay archivo de audio para reproducir.</p>
+    {% endif %}
+
+    <div style="margin-top:14px;">
+      <a href="{% url 'canciones_lista' %}">⬅ Volver</a>
+    </div>
+  </div>
+{% endblock %}
